@@ -1,0 +1,10 @@
+[
+  {
+    "asset_id": "PRN-0048-P1",
+    "printer_detected": true,
+    "print_service_state": "stopped",
+    "queued_jobs": 3,
+    "minutes_since_last_good_print": 25,
+    "valid_for_hours": 2
+  }
+]

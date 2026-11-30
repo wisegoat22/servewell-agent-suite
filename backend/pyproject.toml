@@ -1,0 +1,73 @@
+[project]
+name = "agent-suite"
+version = "0.1.0"
+description = "ServeWell IT Support Agent Suite - proof of concept backend"
+requires-python = "==3.12.*"
+dependencies = [
+    "alembic==1.20.1",
+    "anthropic==2.11.0",
+    "fastapi==0.165.0",
+    "langgraph==1.2.24",
+    "langgraph-checkpoint-postgres==3.2.1",
+    "numpy==2.5.5",
+    "pgvector==0.5.1",
+    "psycopg[binary,pool]==3.3.9",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "pyyaml==6.0.3",
+    "sentence-transformers==6.3.0",
+    "sqlalchemy[asyncio]==2.1.9",
+    "sse-starlette==3.7.0",
+    "torch==2.15.0",
+    "uvicorn[standard]==0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx==0.28.1",
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "ruff==0.17.6",
+    "types-pyyaml==6.0.12.20261113",
+]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "ASYNC"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+packages = ["agent_suite"]
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["sentence_transformers.*", "pgvector.*", "sse_starlette.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+filterwarnings = ["ignore::DeprecationWarning"]

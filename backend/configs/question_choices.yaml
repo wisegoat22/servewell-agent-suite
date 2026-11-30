@@ -1,0 +1,91 @@
+# The wording and the choices of every question the store manager sees before diagnosis.
+#
+# Code builds each question from this file and from the data. The agent only names the facts that are missing
+# and, for the device and the impact, what the ticket points to. Nothing on these screens is written by a model.
+#
+# A choice is either grounded in the data (the store's own devices, the escalation procedure's impact levels,
+# the printer spec sheets' light tables) or the question is open: a text box with one fixed answer such as
+# "Nothing yet". The screen always adds "I am not sure".
+#
+# {device} and {level} are filled in by code from the data.
+
+device:
+  # Choices are the store's own devices of the kind the problem is about, by type, make and asset id.
+  ask: "Which device has the problem?"
+  # Used when the ticket points to one device without naming it, or the store has only one of that kind.
+  confirm: "Is this the device with the problem: the {device}?"
+  confirm_yes: "Yes, it is the {device}"
+  confirm_other: "No, it is the {device}"
+  confirm_different: "No, it is a different device"
+
+impact:
+  ask: "How much is your store affected right now?"
+  # Used when the ticket's words point to a level but do not say it plainly.
+  confirm: "Your ticket suggests: {level}. Is that right?"
+  confirm_yes: "Yes, that is right"
+  confirm_other_prefix: "No: "
+  # The four impact levels in step 4 of the escalation procedure, in plain words. The id sets the base priority.
+  # Each quote is that level's own line in the procedure. A test compares the two, so when the procedure changes a
+  # level the test names it and the label here is read again by a person.
+  doc_id: sop/escalation-procedure.md
+  heading: "Procedure > Step 4: Assess Priority and Apply Override Rules"
+  levels:
+    - id: critical
+      label: "The whole store cannot take orders or payments"
+      quote: "Complete store outage, payment processing unavailable, multiple locations affected"
+    - id: high
+      label: "Part of the store is down, for example half the tills"
+      quote: "Single location partial outage, 50%+ of POS terminals down, back-office unavailable"
+    - id: medium
+      label: "One device is down or works badly, and there is a way around it"
+      quote: "Single terminal down, non-critical function degraded, workaround available"
+    - id: low
+      label: "A small problem that affects one person"
+      quote: "Cosmetic issues, single user impact, no workaround needed"
+
+error:
+  ask: "What do you see on the device?"
+  other_label: "A message on the screen, or something else"
+  other_hint: "Type what you see, or what the message says"
+  # When the device's make has no light table below, the question is open.
+  open:
+    other_label: "A light or a message"
+    choices:
+      - {id: nothing_shown, label: "No light or message, it just does not work"}
+  # What the person can see on the printer, from each make's spec sheet. Only the colour and the pattern are
+  # shown, never the meaning or the action, so no fix reaches the store from here. A test checks every quote
+  # against the spec sheet under its heading.
+  lights:
+    EpsonTM-T88VI:
+      doc_id: system-specs/epson-printer.md
+      heading: "Error Codes & Indicators > LED Status Indicators"
+      choices:
+        - {id: green_steady, label: "Only a steady green light", quote: "Green Solid Ready to print"}
+        - {id: orange_steady, label: "A steady orange light", quote: "Orange Solid Paper low"}
+        - {id: orange_blinking, label: "A blinking orange light", quote: "Orange Blinking Waiting for network connection"}
+        - {id: red_steady, label: "A steady red light", quote: "Red Solid Error condition"}
+        - {id: red_blinking, label: "A blinking or flashing red light", quote: "Red Blinking Critical hardware failure"}
+    StarMC Print v2:
+      doc_id: system-specs/star-printer.md
+      heading: "Error Codes & LED Indicators > LED Status Codes"
+      choices:
+        - {id: green_steady, label: "Only a steady green light", quote: "Green (solid) Ready/Normal operation"}
+        - {id: amber_blinking, label: "A blinking amber light", quote: "Amber (blinking) Paper low or nearly empty"}
+        - {id: red_steady, label: "A steady red light", quote: "Red (solid) Error state"}
+        - {id: red_blinking, label: "A blinking or flashing red light", quote: "Red (blinking) Critical hardware failure"}
+        - {id: no_lights, label: "No lights at all", quote: "Off No power or power failure"}
+
+steps_tried:
+  # Open: no guessed list of steps. The store says in its own words what it tried.
+  ask: "What have you tried already?"
+  other_label: "We tried something"
+  other_hint: "Tell us what you tried and what happened"
+  choices:
+    - {id: nothing, label: "Nothing yet"}
+
+problem:
+  # Open: anything else the agent needs about the problem, in the store's own words.
+  ask: "What is going wrong? Tell us in your own words."
+  other_label: "Describe it"
+  other_hint: "What you see and when it started"
+  choices: []

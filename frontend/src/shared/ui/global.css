@@ -1,0 +1,19 @@
+/* The Astryx reset and component styles. The theme's tokens and fonts come from src/astryx-themes.ts. */
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Light only: native controls and scrollbars stay light too, even when the system is in dark mode. */
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+}

@@ -1,0 +1,34 @@
+# Secrets
+.env
+
+# Data pack, model cache, recorded model answers and other generated data
+data/pack/
+data/models/
+data/recordings*/
+data/runtime/
+
+# Reports written by make scorecard and make stats
+docs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+
+# Node and build output
+node_modules/
+frontend/dist/
+frontend/coverage/
+*.tsbuildinfo
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Preview page the Astryx theme editor rewrites on every change
+frontend/themes/*/preview.html

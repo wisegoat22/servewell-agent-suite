@@ -1,0 +1,119 @@
+# Per-step model settings, limits and thresholds.
+# Every limit is here or in the environment. Change a value and restart; no code change.
+
+prices_usd_per_million_tokens:
+  # Checked against https://platform.claude.com/docs/en/about-claude/pricing on 2026-11-20 (5-minute cache writes).
+  claude-opus-5-5: {input: 4.00, output: 20.00, cache_read: 0.20, cache_write: 5.00}
+  claude-haiku-5-5: {input: 0.10, output: 0.50, cache_read: 0.01, cache_write: 0.125}
+  # Possible refusal fallback models. Prices are used only if a fallback answers.
+  claude-opus-5: {input: 5.00, output: 25.00, cache_read: 0.50, cache_write: 6.25}
+  claude-opus-4-8: {input: 5.00, output: 25.00, cache_read: 0.50, cache_write: 6.25}
+
+# Time limits: set from the cost check (five development tickets, whole flow, one pass) and the smoke runs
+# before it, by this rule: a call limit of about three times the slowest call seen,
+# and a step limit of at least the slowest step seen plus 120 seconds, so that the 10, 30 and 60 second retry
+# waits fit. Slowest seen: understand call 7 s and pass 10 s; diagnose call 28 s and pass 37 s; check 14 s;
+# writers 9 s. interpret_answer, write_handoff and baseline_whole_kb have not run yet: they keep the estimates
+# (write_handoff follows the other writers). Five tickets is a small sample; these are settings.
+steps:
+  understand:
+    model: claude-opus-5-5
+    effort: low
+    prompt_version: v5
+    max_input_tokens: 30000
+    max_output_tokens: 8000
+    call_timeout_seconds: 30
+    step_timeout_seconds: 130
+  interpret_answer:
+    model: claude-haiku-5-5
+    effort: low
+    prompt_version: v1
+    max_input_tokens: 4000
+    max_output_tokens: 2000
+    call_timeout_seconds: 30
+    step_timeout_seconds: 120
+  diagnose:
+    model: claude-opus-5-5
+    effort: medium
+    prompt_version: v5
+    max_input_tokens: 60000
+    max_output_tokens: 16000
+    call_timeout_seconds: 90
+    step_timeout_seconds: 160
+  check:
+    model: claude-opus-5-5
+    effort: medium
+    prompt_version: v2
+    max_input_tokens: 40000
+    max_output_tokens: 8000
+    call_timeout_seconds: 45
+    step_timeout_seconds: 135
+  write_store:
+    model: claude-opus-5-5
+    effort: low
+    prompt_version: v2
+    max_input_tokens: 15000
+    max_output_tokens: 4000
+    call_timeout_seconds: 30
+    step_timeout_seconds: 130
+  write_l1:
+    model: claude-opus-5-5
+    effort: low
+    prompt_version: v2
+    max_input_tokens: 15000
+    max_output_tokens: 4000
+    call_timeout_seconds: 30
+    step_timeout_seconds: 130
+  write_handoff:
+    model: claude-opus-5-5
+    effort: low
+    prompt_version: v2
+    max_input_tokens: 15000
+    max_output_tokens: 4000
+    call_timeout_seconds: 30
+    step_timeout_seconds: 130
+  baseline_whole_kb:
+    model: claude-opus-5-5
+    effort: low
+    prompt_version: v1
+    max_input_tokens: 160000
+    max_output_tokens: 4000
+    call_timeout_seconds: 180
+    step_timeout_seconds: 300
+
+limits:
+  # One automatic stretch of a run: from the ticket or an answer to the next screen or result.
+  # Slowest stretch seen: 99 s (a run that went round loop 2 twice). About three times that.
+  stretch_timeout_seconds: 300
+  max_output_tokens_ceiling: 32000
+  # One question per screen, so the agent can rethink the next question after each answer. Five rounds cover the
+  # four facts of the escalation procedure and one follow-up, such as a device the store manager said no to.
+  question_rounds: 5
+  questions_per_round: 1
+  choices_min: 2
+  choices_max: 5
+  understand_read_tool_calls: 6
+  # One turn per answer, plus the first turn, the record and any lookups in between.
+  understand_model_turns: 10
+  diagnose_tool_calls: 8
+  tool_result_tokens: 12000
+  description_chars: 8000
+  free_text_answer_chars: 1000
+  check_retries: 1
+  closing_rewrites: 1
+  path_changes: 1
+  automation_attempts: 1
+  store_screens: 6
+  guided_session_minutes: 15
+  question_screen_minutes: 15
+  approval_minutes: 10
+
+retrieval:
+  # The top document must have a keyword hit and a vector similarity above this value.
+  vector_similarity_threshold: 0.45
+  rrf_k: 60
+  code_token_boost: 0.02
+  device_family_boost: 0.01
+  top_documents: 5
+  candidates_per_search: 40
+  min_chunk_words: 60

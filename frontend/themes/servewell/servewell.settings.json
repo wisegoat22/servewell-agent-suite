@@ -1,0 +1,54 @@
+{
+  "name": "servewell",
+  "like": "neutral",
+  "mode": "both",
+  "settings": [
+    {
+      "thing": "spacing",
+      "value": "spacious",
+      "source": "dial",
+      "on": "radio-list"
+    },
+    {
+      "thing": "gap",
+      "value": "0.75rem",
+      "source": "property",
+      "on": "radio-list"
+    },
+    {
+      "thing": "padding",
+      "value": "0.75rem 1rem",
+      "source": "property",
+      "on": "radio-list-item"
+    },
+    {
+      "thing": "border",
+      "value": "1px solid var(--color-border)",
+      "source": "property",
+      "on": "radio-list-item"
+    },
+    {
+      "thing": "border-radius",
+      "value": "var(--radius-element)",
+      "source": "property",
+      "on": "radio-list-item"
+    },
+    {
+      "thing": "border-color",
+      "value": "var(--color-accent)",
+      "source": "property",
+      "on": "radio-list-item",
+      "state": "selected"
+    },
+    {
+      "thing": "background",
+      "value": "var(--color-background-muted)",
+      "source": "property",
+      "on": "radio-list-item",
+      "state": "selected"
+    }
+  ],
+  "lifted": [
+    "radio-list-item selected:selected border"
+  ]
+}

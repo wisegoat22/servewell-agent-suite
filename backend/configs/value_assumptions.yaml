@@ -1,0 +1,66 @@
+# Figures for the comparison with the manual process.
+# Every figure has a cautious, a middle and a high case, and a status: placeholder or confirmed.
+# The placeholders are ours. They are not facts and not the user's figures. A value that is not set (null)
+# counts as zero and shows as not estimated. Change this file and run make stats; no code change is needed.
+
+assumptions:
+  agent_share:
+    label: Share of all tickets that run through the agent
+    cases: {cautious: 1, middle: 1, high: 1}
+    status: placeholder
+  pilot_share:
+    label: The pilot types' share of all tickets
+    cases: {cautious: 0.10, middle: 0.15, high: 0.20}
+    status: placeholder
+  l1_minutes_today:
+    label: L1 minutes on a pilot-type ticket today
+    cases: {cautious: 10, middle: 15, high: 25}
+    status: placeholder
+  l1_minutes_with_agent:
+    label: L1 minutes on a ticket the store fixes with the agent
+    cases: {cautious: 4, middle: 2, high: 1}
+    status: placeholder
+  l1_minutes_saved_handover:
+    label: L1 minutes saved on a handover, because the record arrives complete
+    cases: {cautious: 2, middle: 4, high: 6}
+    status: placeholder
+  l1_cost_per_hour:
+    label: L1 cost per hour, in US dollars
+    cases: {cautious: 3, middle: 5, high: 8}
+    status: placeholder
+  store_fix_share:
+    label: Share of pilot-type tickets the store fixes with the agent
+    cases: {cautious: 0.4, middle: 0.5, high: 0.6}
+    status: placeholder
+  escalated_share:
+    label: Share of pilot-type tickets that are escalated to L2
+    cases: {cautious: 0.2, middle: 0.25, high: 0.3}
+    status: placeholder
+  l2_minutes_saved_escalation:
+    label: L2 minutes saved on an escalation that arrives complete
+    cases: {cautious: 5, middle: 10, high: 15}
+    status: placeholder
+  l2_cost_per_hour:
+    label: L2 cost per hour, in US dollars
+    cases: {cautious: 8, middle: 12, high: 18}
+    status: placeholder
+  stops_sales_share:
+    label: Share of pilot-type tickets that stop sales
+    cases: {cautious: null, middle: null, high: null}
+    status: placeholder
+  revenue_per_store_hour:
+    label: Revenue per store hour, in US dollars
+    cases: {cautious: null, middle: null, high: null}
+    status: placeholder
+  hosting_per_1000:
+    label: Hosting cost per 1,000 tickets, in US dollars
+    cases: {cautious: null, middle: null, high: null}
+    status: placeholder
+
+document:
+  wait_minutes:
+    label: Time to a first meaningful response at peak today, from the case document (30 to 45 minutes)
+    cases: {cautious: 30, middle: 37.5, high: 45}
+  known_issue_share:
+    label: Share of tickets that are known issues with a runbook, from the case document (60 to 70%)
+    cases: {cautious: 0.60, middle: 0.65, high: 0.70}

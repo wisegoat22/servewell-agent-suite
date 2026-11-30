@@ -1,0 +1,8 @@
+dist
+coverage
+node_modules
+package-lock.json
+# Written by the Astryx CLI (astryx theme add, astryx init)
+src/astryx-themes.ts
+themes/
+src/themes/

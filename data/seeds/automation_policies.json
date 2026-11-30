@@ -1,0 +1,23 @@
+[
+  {
+    "policy_id": "POL-AUTO-001",
+    "automation": "restart_print_service",
+    "device_types": [
+      "Receipt Printer"
+    ],
+    "risk_level": "low",
+    "approver_roles": [
+      "store_manager"
+    ],
+    "approved_by": "ServeWell IT Operations (sample record)",
+    "approved_on": "2026-11-01",
+    "conditions": [
+      "The ticket's device is a receipt printer; the restart runs on a POS terminal of the same store",
+      "Device status shows the print service stopped or jobs stuck in the queue",
+      "The store manager approves this run on screen",
+      "At most one run per ticket"
+    ],
+    "status": "active",
+    "sample": true
+  }
+]
